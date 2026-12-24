@@ -317,7 +317,7 @@ button:disabled {
     </div>
 
     <button id="spinButton" type="button">
-        🎅 LET'S SPIN!
+        🎅 LET'S GO!
     </button>
 
     <div id="result">
@@ -480,8 +480,8 @@ function drawWheel() {
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
 
-    ctx.fillText("HO HO", center, center - 13);
-    ctx.fillText("HO!", center, center + 16);
+    ctx.fillText("XMAS", center, center - 13);
+    ctx.fillText("", center, center + 16);
 }
 
 function darken(hex, amount) {
@@ -602,7 +602,7 @@ function spin() {
             currentRotation = rotation;
 
             result.textContent =
-                "🎁 Chúc mừng bạn quay vào ô mất lượt, à khôm, ô đi ăn "
+                "🎁 Chúc mừng bạn quay vào ô nhịn đói, à khôm, ô đi ăn "
                 + restaurants[selectedIndex]
                 + " 🎄";
 
