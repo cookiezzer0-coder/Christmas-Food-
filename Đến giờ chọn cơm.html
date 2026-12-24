@@ -1,0 +1,625 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Food Wheel</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 25px 10px 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    font-family: Arial, sans-serif;
+    color: white;
+    background:
+        radial-gradient(circle at 50% 5%, #286344, transparent 55%),
+        linear-gradient(135deg, #061e19, #124b35, #082b24);
+}
+
+.page {
+    width: 100%;
+    max-width: 850px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.snow {
+    position: fixed;
+    top: -25px;
+    color: white;
+    opacity: 0.8;
+    pointer-events: none;
+    animation: snowfall linear infinite;
+    z-index: 1;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* Trang trí phía trên */
+
+.garland {
+    font-size: 27px;
+    margin-bottom: 10px;
+    letter-spacing: 8px;
+    filter: drop-shadow(0 3px 5px #00150f);
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 6vw, 50px);
+    color: #ffe5a1;
+    margin: 0;
+    text-shadow: 0 3px 0 #8d632b, 0 6px 16px #0008;
+}
+
+.subtitle {
+    font-size: clamp(14px, 3vw, 19px);
+    color: #fff8e8;
+    margin: 15px auto 25px;
+    line-height: 1.5;
+}
+
+/* Vòng quay */
+
+.wheel-stage {
+    position: relative;
+    width: min(600px, 90vw);
+    aspect-ratio: 1 / 1;
+    margin: auto;
+    padding: 9px;
+    border-radius: 50%;
+    background: conic-gradient(
+        #fff0b9, #a9782c, #ffe8a2,
+        #b98532, #fff1c4, #9b6a27, #fff0b9
+    );
+    box-shadow:
+        0 0 0 3px #c99a43,
+        0 0 0 8px #082b22,
+        0 0 0 10px #c99a43,
+        0 15px 40px #0009,
+        0 0 35px #ffd77d55;
+}
+
+.wheel-stage::before {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border: 2px dotted #fff1c4;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+#wheel {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    transform: rotate(0deg);
+    transform-origin: center center;
+}
+
+/* Mũi tên */
+
+.pointer {
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 24px solid transparent;
+    border-right: 24px solid transparent;
+    border-top: 52px solid #ffe5a1;
+    z-index: 5;
+    filter: drop-shadow(0 4px 4px #0009);
+}
+
+.pointer::after {
+    content: "";
+    position: absolute;
+    left: -11px;
+    top: -49px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fff1c4;
+    border: 3px solid #c99a43;
+}
+
+/* Nút quay */
+
+button {
+    margin-top: 30px;
+    padding: 15px 42px;
+    border: 3px solid #ffe9ad;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #d53b3d, #a71927, #78121e);
+    color: white;
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow:
+        0 6px 0 #64101a,
+        0 10px 22px #0006,
+        inset 0 1px 8px #ffffff44;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.04);
+    filter: brightness(1.12);
+}
+
+button:active {
+    transform: translateY(2px);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Kết quả */
+
+#result {
+    margin: 25px auto 0;
+    max-width: 680px;
+    min-height: 65px;
+    padding: 10px;
+    font-family: Georgia, serif;
+    font-size: clamp(20px, 4vw, 29px);
+    font-weight: bold;
+    color: #ffe5a1;
+    line-height: 1.5;
+    text-shadow: 0 2px 8px #0009;
+}
+
+.hint {
+    margin-top: 5px;
+    color: #d7eee0;
+    font-size: 14px;
+}
+
+.footer {
+    margin-top: 23px;
+    font-size: 23px;
+    color: #f9e5b5;
+}
+
+/* Trang trí hai bên */
+
+.side-decoration {
+    position: absolute;
+    top: 43%;
+    font-size: 48px;
+    filter: drop-shadow(0 7px 7px #0006);
+    animation: float 3s ease-in-out infinite;
+}
+
+.left {
+    left: -5%;
+}
+
+.right {
+    right: -5%;
+    animation-delay: 1s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.sparkle {
+    position: absolute;
+    color: #ffe6a0;
+    font-size: 22px;
+    animation: twinkle 2s ease-in-out infinite alternate;
+}
+
+.sparkle.a { left: 8%; top: 20%; }
+.sparkle.b { right: 8%; top: 25%; }
+.sparkle.c { left: 13%; bottom: 17%; }
+.sparkle.d { right: 13%; bottom: 18%; }
+
+@keyframes twinkle {
+    from { opacity: .3; transform: scale(.7); }
+    to { opacity: 1; transform: scale(1.2); }
+}
+
+/* Điện thoại */
+
+@media (max-width: 620px) {
+    body {
+        padding: 20px 8px 30px;
+        align-items: flex-start;
+    }
+
+    .page {
+        padding-top: 15px;
+    }
+
+    .wheel-stage {
+        width: 91vw;
+        padding: 7px;
+    }
+
+    .side-decoration {
+        display: none;
+    }
+
+    button {
+        padding: 14px 34px;
+        font-size: 19px;
+    }
+
+    .subtitle {
+        margin-bottom: 22px;
+    }
+
+    .footer {
+        font-size: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="snowContainer"></div>
+
+<main class="page">
+
+    <div class="garland">🎄　✨　🎁　✨　🎄</div>
+
+    <h1>Christmas Food Wheel</h1>
+
+    <div class="subtitle">
+        Ní hảo, Ông già noel xin mời Đức chọn đồ ăn
+    </div>
+
+    <span class="side-decoration left">🎁</span>
+    <span class="side-decoration right">🧦</span>
+
+    <span class="sparkle a">✦</span>
+    <span class="sparkle b">✧</span>
+    <span class="sparkle c">✧</span>
+    <span class="sparkle d">✦</span>
+
+    <div class="wheel-stage">
+        <div class="pointer"></div>
+        <canvas id="wheel" width="900" height="900"></canvas>
+    </div>
+
+    <button id="spinButton" type="button">
+        🎅 LET'S SPIN!
+    </button>
+
+    <div id="result">
+        Xin mời bóc túi mù!
+    </div>
+
+    <div class="hint">
+        Nếu khôm ưng thì cứ quay tiếp, biết đâu ông già Noel đổi ý =)))
+    </div>
+
+    <div class="footer">
+        ❄️ Merry Christmas! ❄️
+    </div>
+
+</main>
+
+<script>
+const restaurants = [
+    "Pizza 4Ps",
+    "Haidilao",
+    "Mangkorn",
+    "Crystal Jade",
+    "Domino's Pizza",
+    "Som Tum Thai",
+    "Don Chicken",
+    "Gogi House",
+    "Marukame Udon",
+    "Ippudo Ramen",
+    "Yu Tang",
+    "Yukichi Ramen",
+    "Leechadol",
+    "Sadhu",
+    "Manwah"
+];
+
+const colors = [
+    "#B51F2A",
+    "#176B45",
+    "#D5A83B",
+    "#287B50",
+    "#9E1725",
+    "#1B6240",
+    "#C52C32",
+    "#24734A",
+    "#D5A83B",
+    "#A51D2B",
+    "#176B45",
+    "#C52C32",
+    "#287B50",
+    "#B51F2A",
+    "#D5A83B"
+];
+
+const canvas = document.getElementById("wheel");
+const ctx = canvas.getContext("2d");
+const spinButton = document.getElementById("spinButton");
+const result = document.getElementById("result");
+
+let currentRotation = 0;
+let spinning = false;
+
+const sliceAngle = 360 / restaurants.length;
+
+/* Vẽ vòng quay */
+
+function drawWheel() {
+    const center = canvas.width / 2;
+    const radius = center - 12;
+    const angle = 2 * Math.PI / restaurants.length;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    for (let i = 0; i < restaurants.length; i++) {
+        const startAngle = -Math.PI / 2 + i * angle;
+        const endAngle = startAngle + angle;
+
+        ctx.beginPath();
+        ctx.moveTo(center, center);
+        ctx.arc(center, center, radius, startAngle, endAngle);
+        ctx.closePath();
+
+        const gradient = ctx.createRadialGradient(
+            center, center, 80,
+            center, center, radius
+        );
+
+        gradient.addColorStop(0, colors[i]);
+        gradient.addColorStop(1, darken(colors[i], 12));
+
+        ctx.fillStyle = gradient;
+        ctx.fill();
+
+        ctx.strokeStyle = "#FFE7A3";
+        ctx.lineWidth = 4;
+        ctx.stroke();
+
+        // Chấm vàng trang trí
+        const middle = startAngle + angle / 2;
+
+        ctx.beginPath();
+        ctx.arc(
+            center + Math.cos(middle) * (radius - 13),
+            center + Math.sin(middle) * (radius - 13),
+            5, 0, Math.PI * 2
+        );
+
+        ctx.fillStyle = "#FFE9AD";
+        ctx.fill();
+
+        // Tên nhà hàng
+        ctx.save();
+
+        ctx.translate(center, center);
+        ctx.rotate(middle);
+
+        ctx.textAlign = "right";
+        ctx.textBaseline = "middle";
+
+        ctx.shadowColor = "rgba(0,0,0,0.55)";
+        ctx.shadowBlur = 5;
+
+        const name = restaurants[i];
+
+        let fontSize = 23;
+
+        if (name.length > 14) {
+            fontSize = 18;
+        } else if (name.length > 11) {
+            fontSize = 20;
+        }
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = `bold ${fontSize}px Arial`;
+
+        ctx.fillText(name, radius - 38, 0);
+
+        ctx.restore();
+    }
+
+    // Hình tròn chính giữa
+    ctx.beginPath();
+    ctx.arc(center, center, 72, 0, Math.PI * 2);
+
+    ctx.fillStyle = "#FFF1C4";
+    ctx.fill();
+
+    ctx.strokeStyle = "#C89B3C";
+    ctx.lineWidth = 9;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(center, center, 60, 0, Math.PI * 2);
+
+    ctx.strokeStyle = "#DAB45E";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = "#A51D2B";
+    ctx.font = "bold 24px Georgia";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    ctx.fillText("HO HO", center, center - 13);
+    ctx.fillText("HO!", center, center + 16);
+}
+
+function darken(hex, amount) {
+    const number = parseInt(hex.slice(1), 16);
+
+    const r = Math.max(0, ((number >> 16) & 255) - amount);
+    const g = Math.max(0, ((number >> 8) & 255) - amount);
+    const b = Math.max(0, (number & 255) - amount);
+
+    return `rgb(${r}, ${g}, ${b})`;
+}
+
+drawWheel();
+
+/* Tuyết rơi */
+
+const snowContainer = document.getElementById("snowContainer");
+
+for (let i = 0; i < 40; i++) {
+    const snow = document.createElement("div");
+
+    snow.className = "snow";
+    snow.textContent = Math.random() > 0.35 ? "❄" : "·";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (10 + Math.random() * 16) + "px";
+    snow.style.animationDuration = (7 + Math.random() * 13) + "s";
+    snow.style.animationDelay = (-Math.random() * 18) + "s";
+
+    snowContainer.appendChild(snow);
+}
+
+/* Hiệu ứng chúc mừng */
+
+function celebrate() {
+    const symbols = ["✨", "🎉", "❄", "⭐"];
+
+    for (let i = 0; i < 24; i++) {
+        const bit = document.createElement("div");
+
+        bit.textContent =
+            symbols[Math.floor(Math.random() * symbols.length)];
+
+        bit.style.cssText = `
+            position: fixed;
+            z-index: 10;
+            left: ${Math.random() * 100}vw;
+            top: -25px;
+            font-size: ${16 + Math.random() * 18}px;
+            pointer-events: none;
+            transition: transform 2.2s ease-out, opacity 2.2s ease-out;
+        `;
+
+        document.body.appendChild(bit);
+
+        requestAnimationFrame(() => {
+            bit.style.transform =
+                `translateY(${70 + Math.random() * 75}vh) rotate(${Math.random() * 500}deg)`;
+
+            bit.style.opacity = "0";
+        });
+
+        setTimeout(() => bit.remove(), 2400);
+    }
+}
+
+/* Quay vòng quay */
+
+function spin() {
+    if (spinning) return;
+
+    spinning = true;
+    spinButton.disabled = true;
+
+    result.textContent = "🎄 Ông già Noel đang chọn... 🎅";
+
+    const selectedIndex = Math.floor(
+        Math.random() * restaurants.length
+    );
+
+    const randomPosition = 0.15 + Math.random() * 0.7;
+
+    const targetAngle =
+        (selectedIndex + randomPosition) * sliceAngle;
+
+    const targetRotation =
+        (360 - targetAngle) % 360;
+
+    const currentNormalized =
+        ((currentRotation % 360) + 360) % 360;
+
+    const extraSpins =
+        5 + Math.floor(Math.random() * 4);
+
+    const additionalRotation =
+        (targetRotation - currentNormalized + 360) % 360
+        + extraSpins * 360;
+
+    const startRotation = currentRotation;
+    const duration = 5200;
+    const startTime = performance.now();
+
+    function animate(time) {
+        const elapsed = time - startTime;
+
+        const progress = Math.min(elapsed / duration, 1);
+
+        const ease = 1 - Math.pow(1 - progress, 4);
+
+        const rotation =
+            startRotation + additionalRotation * ease;
+
+        canvas.style.transform = `rotate(${rotation}deg)`;
+
+        if (progress < 1) {
+            requestAnimationFrame(animate);
+        } else {
+            currentRotation = rotation;
+
+            result.textContent =
+                "🎁 Chúc mừng bạn quay vào ô nhịn đói, à không, ô hô hô đi ăn "
+                + restaurants[selectedIndex]
+                + " thôi! 🎄";
+
+            spinning = false;
+            spinButton.disabled = false;
+
+            celebrate();
+        }
+    }
+
+    requestAnimationFrame(animate);
+}
+
+// Gắn sự kiện bằng JavaScript
+spinButton.addEventListener("click", spin);
+
+</script>
+
+</body>
+</html>
